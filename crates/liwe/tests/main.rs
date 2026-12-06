@@ -10,6 +10,7 @@ mod frontmatter_title_test;
 mod html_test;
 mod links_test;
 mod live_resolution_test;
+mod node_kind_checks_test;
 mod normalization_escapes;
 mod normalization_headers;
 mod normalization_html;
