@@ -88,6 +88,29 @@ impl<'a> NodeIter<'a> for GraphNodePointer<'a> {
             })
     }
 
+    // These checks only need the node variant, so they skip `node()`, which
+    // normalizes the node's inlines on every call.
+    fn is_document(&self) -> bool {
+        matches!(self.graph.graph_node(self.id), GraphNode::Document(_))
+    }
+
+    fn is_bullet_list(&self) -> bool {
+        matches!(self.graph.graph_node(self.id), GraphNode::BulletList(_))
+    }
+
+    fn is_ordered_list(&self) -> bool {
+        matches!(self.graph.graph_node(self.id), GraphNode::OrderedList(_))
+    }
+
+    fn is_section(&self) -> bool {
+        // A section directly under a list is reported by `node()` as an item.
+        matches!(self.graph.graph_node(self.id), GraphNode::Section(_))
+            && !self
+                .to_parent()
+                .map(|p| p.is_bullet_list() || p.is_ordered_list())
+                .unwrap_or(false)
+    }
+
     fn node(&self) -> Option<Node> {
         match self.graph.graph_node(self.id) {
             GraphNode::Empty => None,
