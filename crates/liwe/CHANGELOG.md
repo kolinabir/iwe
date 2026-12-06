@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `GraphNodePointer` answers `is_document`, `is_section`, `is_bullet_list` and `is_ordered_list` from the node variant instead of building the full node, which makes `section_path` (and so `iwe find` edge projections) several times faster on large libraries
+
 ## [0.37.0](https://github.com/iwe-org/iwe/compare/liwe-v0.36.1...liwe-v0.37.0) - 2026-12-01
 
 ### Added
